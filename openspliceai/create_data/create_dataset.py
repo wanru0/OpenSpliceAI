@@ -43,8 +43,8 @@ def create_dataset(args):
             input_file = f"{args.output_dir}/datafile_{dataset_type}.h5"
             output_file = f"{args.output_dir}/dataset_{dataset_type}.h5"
         elif args.biotype =="all":
-            input_file = f"{args.output_dir}/datafile_{dataset_type}_allbiotype.h5"
-            output_file = f"{args.output_dir}/dataset_{dataset_type}_allbiotype.h5"
+            input_file = f"{args.output_dir}/datafile_{dataset_type}.h5"
+            output_file = f"{args.output_dir}/dataset_{dataset_type}.h5"
         else:
             raise ValueError(f"Unsupported biotype: {args.biotype}")
 
