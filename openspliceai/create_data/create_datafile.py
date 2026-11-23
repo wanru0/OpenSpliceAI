@@ -154,26 +154,50 @@ def get_sequences_and_labels(db, output_dir, seq_dict, chrom_dict, train_or_test
                     elif (d_motif == "GT" and a_motif == "AG") or (d_motif == "GC" and a_motif == "AG") or (d_motif == "AT" and a_motif == "AC"):
                         labels[d_idx] = 2   # Mark donor site
                         labels[a_idx] = 1  # Mark acceptor site
-            labels_str = ''.join(str(num) for num in labels)
-            NAME.append(gene_id)
-            CHROM.append(gene.seqid)
-            STRAND.append(gene.strand)
-            TX_START.append(str(gene.start))
-            TX_END.append(str(gene.end))
-            SEQ.append(gene_seq)
-            LABEL.append(labels_str)
+            # labels_str = ''.join(str(num) for num in labels)
+            # NAME.append(gene_id)
+            # CHROM.append(gene.seqid)
+            # STRAND.append(gene.strand)
+            # TX_START.append(str(gene.start))
+            # TX_END.append(str(gene.end))
+            # SEQ.append(gene_seq)
+            # LABEL.append(labels_str)
 
-            # Write to the FASTA file if the path is provided
-            if write_fasta:
-                record = SeqRecord.SeqRecord(
-                    Seq(gene_seq),
-                    id=gene_id,
-                    description=f"{gene.seqid}:{gene.start}-{gene.end}({gene.strand})"
-                )
-                SeqIO.write(record, fasta_handle, "fasta")
+            # # Write to the FASTA file if the path is provided
+            # if write_fasta:
+            #     record = SeqRecord.SeqRecord(
+            #         Seq(gene_seq),
+            #         id=gene_id,
+            #         description=f"{gene.seqid}:{gene.start}-{gene.end}({gene.strand})"
+            #     )
+            #     SeqIO.write(record, fasta_handle, "fasta")
 
-            fw_stats.write(f"{gene.seqid}\t{gene.start}\t{gene.end}\t{gene.id}\t{1}\t{gene.strand}\n")
-            utils.check_and_count_motifs(gene_seq, labels, donor_motif_counts, acceptor_motif_counts)
+            # fw_stats.write(f"{gene.seqid}\t{gene.start}\t{gene.end}\t{gene.id}\t{1}\t{gene.strand}\n")
+            # utils.check_and_count_motifs(gene_seq, labels, donor_motif_counts, acceptor_motif_counts)
+
+
+        # --- now outside the transcript loop: one record per gene when parse_type == "all_isoforms" ---
+        labels_str = ''.join(str(num) for num in labels)
+        NAME.append(gene_id)
+        CHROM.append(gene.seqid)
+        STRAND.append(gene.strand)
+        TX_START.append(str(gene.start))
+        TX_END.append(str(gene.end))
+        SEQ.append(gene_seq)
+        LABEL.append(labels_str)
+
+        # Write to the FASTA file if the path is provided
+        if write_fasta:
+            record = SeqRecord.SeqRecord(
+                Seq(gene_seq),
+                id=gene_id,
+                description=f"{gene.seqid}:{gene.start}-{gene.end}({gene.strand})"
+            )
+            SeqIO.write(record, fasta_handle, "fasta")
+
+        fw_stats.write(f"{gene.seqid}\t{gene.start}\t{gene.end}\t{gene.id}\t{1}\t{gene.strand}\n")
+        utils.check_and_count_motifs(gene_seq, labels, donor_motif_counts, acceptor_motif_counts)
+
     print(f"Total SEQ: {len(SEQ)}")
     fw_stats.close()
     if write_fasta:
