@@ -103,7 +103,8 @@ def get_sequences_and_labels(db, output_dir, seq_dict, chrom_dict, train_or_test
         labels = [0] * len(gene_seq)
         # Retrieve transcripts based on biotype
         if biotype == "protein-coding":
-            transcripts = list(db.children(gene, featuretype='mRNA', order_by='start'))
+            # transcripts = list(db.children(gene, featuretype='mRNA', order_by='start'))
+            transcripts = list(db.children(gene, featuretype=('mRNA', 'transcript'), order_by='start')) # # Fix: Support GENCODE `transcript` Features in `--biotype protein-coding`
         elif biotype == "non-coding":
             transcripts = list(db.children(gene, level=1, order_by='start'))
         elif biotype == "all":
